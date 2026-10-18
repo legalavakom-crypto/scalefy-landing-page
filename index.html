@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scalefy.io — A infraestrutura de quem quer escalar</title>
+  <meta name="description" content="Scalefy é uma infraestrutura de pagamentos para operações digitais que precisam crescer com estabilidade, velocidade e segurança. Pix, cartão, boleto, API, checkout e links.">
+  <meta name="theme-color" content="#07060a">
+  <meta property="og:title" content="Scalefy.io — A infraestrutura de quem quer escalar">
+  <meta property="og:description" content="Pagamentos com performance, estabilidade e liberdade para crescer.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=45">
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Abertura: tela preta com a marca e linha de progresso; some após o carregamento -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="currentColor"/><ellipse cx="32" cy="32" rx="27" ry="27" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".9"/><circle cx="50.5" cy="51.5" r="4.6" fill="currentColor"/></svg>
+    <b>Scalefy<small>.io</small></b>
+  </div>
+  <span class="intro__line"><i></i></span>
+</div>
+
+<!-- ============================================================ HEADER -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="brand" href="#" aria-label="Scalefy.io — início">
+      <svg class="brand__mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="currentColor"/><ellipse cx="32" cy="32" rx="27" ry="27" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".9"/><circle cx="50.5" cy="51.5" r="4.6" fill="currentColor"/></svg>
+      <span class="brand__name">Scalefy<span class="brand__tld">.io</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#infraestrutura">Infraestrutura</a>
+      <a href="#produto">Produto</a>
+      <a href="#numeros">Checkout</a>
+      <a href="#depoimentos">Depoimentos</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--white btn--sm" href="#" data-action="login">Entrar</a>
+      <a class="btn btn--ghost btn--sm" href="#cta" data-action="signup">Criar conta</a>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Menu móvel">
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#infraestrutura">Infraestrutura</a>
+      <a href="#produto">Produto</a>
+      <a href="#numeros">Checkout</a>
+      <a href="#depoimentos">Depoimentos</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a class="btn btn--white" href="#" data-action="login">Entrar</a>
+      <a class="btn btn--primary" href="#cta" data-action="signup">Criar minha conta</a>
+    </div>
+  </div>
+</header>
+
+<!-- Camada 3: partículas + estrelas cadentes (canvas fixo, isolado, visível só sobre áreas escuras) -->
+<canvas class="cosmos" id="cosmos" aria-hidden="true"></canvas>
+
+<main id="conteudo">
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="hero" data-cosmos="dark" data-cosmos-strength="1">
+  <!-- Cena: fundo grafite quase preto, forma abstrata (eclipse) no horizonte iluminada por trás,
+       névoa volumétrica suave, uma órbita discreta e pontos mínimos de luz. -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__ambient"></div>
+    <div class="hero__backlight"></div>
+    <div class="hero__haze"></div>
+    <svg class="hero__orbit" viewBox="0 0 1600 600" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="orb-a" x1="0" x2="1"><stop offset="0" stop-color="#c4b5fd" stop-opacity="0"/><stop offset=".45" stop-color="#c4b5fd" stop-opacity=".45"/><stop offset=".75" stop-color="#d946ef" stop-opacity=".35"/><stop offset="1" stop-color="#d946ef" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M-80 520 C 300 250, 1200 180, 1700 380" fill="none" stroke="url(#orb-a)" stroke-width="1"/>
+      <path d="M-120 580 C 350 330, 1250 270, 1720 460" fill="none" stroke="url(#orb-a)" stroke-width=".6" opacity=".6"/>
+    </svg>
+    <div class="hero__points"></div>
+    <div class="hero__eclipse"></div>
+    <div class="hero__vignette"></div>
+  </div>
+
+  <div class="hero__content container">
+    <p class="hero__eyebrow reveal" data-delay="0">Infraestrutura de pagamentos para quem quer escalar</p>
+    <h1 class="hero__title">
+      <span class="hero__line1 reveal" data-delay="60">A infraestrutura de quem quer</span>
+      <span class="hero__line2 reveal" data-delay="120">escalar sem limites.</span>
+    </h1>
+    <p class="hero__sub reveal" data-delay="180">
+      Pagamentos com performance, estabilidade e liberdade para crescer.
+    </p>
+    <div class="hero__cta reveal" data-delay="240">
+      <a class="btn btn--white btn--lg btn--split" href="#cta" data-action="signup">Criar minha conta <i class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i></a>
+      <a class="btn btn--ghost btn--lg" href="#plataforma" data-action="platform">Ver a plataforma</a>
+    </div>
+    <ul class="hero__pills reveal" data-delay="300" aria-label="Recursos">
+      <li>Pix, cartão e boleto</li><li>Checkout otimizado</li><li>Multiadquirência</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ PLATAFORMA — janela com a dashboard Scalefy (réplica em HTML/CSS)
+       DADOS DEMONSTRATIVOS: todos os valores abaixo são placeholders de interface. -->
+  <div class="hero__frame-wrap reveal" data-delay="360" id="plataforma">
+    <div class="hero__frame-glow" aria-hidden="true"></div>
+    <div class="frame" aria-label="Prévia ilustrativa da dashboard Scalefy (dados demonstrativos)">
+      <div class="frame__bar" aria-hidden="true">
+        <span class="frame__dots"><i></i><i></i><i></i></span>
+        <span class="frame__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></span>
+        <span class="frame__nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        <span class="frame__url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/></svg>APP.SCALEFY.IO</span>
+        <span class="frame__actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>
+      </div>
+
+      <div class="dash" aria-hidden="true">
+        <aside class="dash__side">
+          <div class="dash__brand">
+            <svg class="dash__logo" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="currentColor"/><ellipse cx="32" cy="32" rx="27" ry="27" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".9"/><circle cx="50.5" cy="51.5" r="4.6" fill="currentColor"/></svg>
+            <b>Scalefy</b>
+            <i class="dash__collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></i>
+          </div>
+          <nav class="dash__nav">
+            <a class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l4-4M12 12l-3 5"/></svg>Dashboard</a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4M12 11v10"/></svg>Produtos</a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v9l6 3M12 3a9 9 0 1 0 9 9"/></svg>Financeiro</a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c3-4 5-6 8-6s5 2 8 6M4 12c3-4 5-6 8-6"/></svg>Vendas</a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.2 3.2 0 0 1 0 6.5M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>Clientes</a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Aplicativos</a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7ZM9 7V5a3 3 0 0 1 6 0v2"/></svg>Marketplace</a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Relatórios</a>
+          </nav>
+          <div class="dash__side-foot">
+            <div class="dash__meta"><span><b>62%</b> da meta</span><span>R$ 750k</span><i><u></u></i></div>
+            <div class="dash__me"><i>S</i><div><b>Scalefy</b><small>ops@scalefy.io</small></div><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></em></div>
+          </div>
+        </aside>
+
+        <div class="dash__main">
+          <header class="dash__top">
+            <span class="dash__crumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9Z"/></svg><em>›</em><b>Dashboard</b></span>
+            <span class="dash__tools">
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i>
+              <span class="dash__pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Selecionar data</span>
+              <span class="dash__pill dash__pill--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0V4Z"/></svg>Scalefy Rewards</span>
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i>
+              <u>S</u>
+            </span>
+          </header>
+
+          <div class="dash__kpis">
+            <div class="kpi"><div class="kpi__head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.4-1-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2 0 2.6 5 1.4 5 4 0 1.2-1.1 2-2.5 2-1.1 0-2.1-.5-2.5-1.5M12 6.5v11"/></svg></i><b>Vendas</b></div><div class="kpi__value"><small>R$</small>128.430,20</div><div class="kpi__foot"><span class="up">↑ +12,4%</span> vs mês anterior<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 32 C 20 30, 28 14, 42 18 S 62 34, 74 22 S 90 6, 98 4" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+            <div class="kpi"><div class="kpi__head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M3 11h18M16 15h2"/></svg></i><b>Saldo disponível</b></div><div class="kpi__value"><small>R$</small>3.730.122,27</div><div class="kpi__foot"><span class="up">↑ +6,1%</span> vs mês anterior<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 30 C 18 34, 30 12, 44 16 S 60 30, 74 20 S 90 4, 98 6" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+            <div class="kpi"><div class="kpi__head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l3 2"/></svg></i><b>Saldo pendente</b></div><div class="kpi__value"><small>R$</small>8.152,29</div><div class="kpi__foot"><span class="down">↓ +2,1%</span> vs mês anterior<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 8 C 18 6, 28 26, 44 22 S 62 10, 76 20 S 90 34, 98 32" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+          </div>
+
+          <div class="dash__row">
+            <div class="panel panel--chart">
+              <div class="panel__head"><i class="panel__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/></svg></i><b>Faturamento</b><i class="panel__more">···</i></div>
+              <div class="panel__value"><small>R$</small><b>128.430,20</b><em>↑ +12,4%</em><span class="tabs"><i>Hoje</i><i class="is-on">Semana</i><i>Mês</i></span></div>
+              <div class="chart">
+                <svg viewBox="0 0 600 190" preserveAspectRatio="none">
+                  <defs><linearGradient id="dA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient><linearGradient id="dL" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>
+                  <path class="chart__area" d="M0 160 C 60 150, 100 148, 150 132 S 240 100, 300 96 S 400 62, 460 48 S 560 26, 600 20 L600 190 L0 190Z" fill="url(#dA)"/>
+                  <path class="chart__line" d="M0 160 C 60 150, 100 148, 150 132 S 240 100, 300 96 S 400 62, 460 48 S 560 26, 600 20" fill="none" stroke="url(#dL)" stroke-width="2.4" stroke-linecap="round"/>
+                  <g class="chart__tip"><rect x="392" y="22" width="92" height="30" rx="6" fill="#1a1426" stroke="rgba(196,181,253,.3)"/><text x="438" y="34" text-anchor="middle" font-size="8" fill="#b1acbd">Hoje</text><text x="438" y="46" text-anchor="middle" font-size="9" font-weight="600" fill="#f3efe9">R$ 128.430,20</text><circle cx="460" cy="48" r="3.5" fill="#f0abfc" stroke="#0c0b12" stroke-width="2"/></g>
+                </svg>
+                <div class="chart__axis"><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Ontem</span><span>Hoje</span></div>
+              </div>
+            </div>
+
+            <div class="panel panel--status">
+              <div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10"/><circle class="donut__seg" cx="60" cy="60" r="48" fill="none" stroke="url(#dL)" stroke-width="10" stroke-dasharray="283 302" transform="rotate(-90 60 60)" stroke-linecap="round"/></svg><div><b>94%</b><small>de aprovação</small></div></div>
+              <div class="status__caption"><small>Transações aprovadas</small><b>1.207 <em>de 1.284</em></b></div>
+              <ul class="status__list">
+                <li><i style="--c:#a855f7"></i>Pagos<b>94%</b></li>
+                <li><i style="--c:#f59e0b"></i>Pendentes<b>3%</b></li>
+                <li><i style="--c:#f43f5e"></i>Recusados<b>2%</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TECNOLOGIAS — sistema orbital (sticky, progressão por scroll) -->
+<section class="orbital" id="tecnologias" data-cosmos="dark" data-cosmos-strength=".3">
+  <div class="orbital__sticky">
+    <div class="orbital__bg" aria-hidden="true"></div>
+
+    <header class="orbital__head">
+      <div class="orbital__head-inner">
+        <div class="orbital__copy">
+          <p class="orbital__label">Performance que impacta o caixa</p>
+          <h2 class="orbital__title">Tecnologias que<br>otimizam a sua operação</h2>
+          <p class="orbital__sub">Multiadquirência, recuperação inteligente e recorrência <b>rodando juntas na mesma infraestrutura.</b> Cada venda passa por camadas de otimização antes de virar receita.</p>
+        </div>
+        <ul class="orbital__checks" aria-label="Benefícios">
+          <li>Se um adquirente falha, outro assume</li>
+          <li>Recupere vendas recusadas automaticamente</li>
+          <li>Cobranças recorrentes sem esforço</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="orbital__zone">
+    <div class="flow" aria-label="Fluxo Scalefy: checkout, multiadquirência, recuperação inteligente e pagamento aprovado">
+      <!-- Conectores (viewBox fixo; nós posicionados em % da mesma caixa) -->
+      <svg class="flow__lines" viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#6f6790" stroke-width="1.4"/></marker>
+        </defs>
+        <g class="flow__g flow__g--1" fill="none" stroke="#3b3550" stroke-width="1.2" stroke-dasharray="4 6">
+          <path id="fl-a" d="M246 380 H 450"/>
+          <path d="M450 380 V 200 H 498" marker-end="url(#fa)"/>
+          <path d="M450 380 V 600 H 498" marker-end="url(#fa)"/>
+        </g>
+        <g class="flow__g flow__g--2" fill="none" stroke="#3b3550" stroke-width="1.2" stroke-dasharray="4 6">
+          <path d="M750 200 H 810 V 365"/>
+          <path d="M750 600 H 810 V 365 H 858" marker-end="url(#fa)"/>
+        </g>
+        <g class="flow__g flow__g--3" fill="none" stroke="#3b3550" stroke-width="1.2" stroke-dasharray="4 6">
+          <path id="fl-f" d="M1110 365 H 1346" marker-end="url(#fa)"/>
+        </g>
+        <!-- partículas percorrendo o fluxo -->
+        <g class="flow__g flow__g--3">
+          <path id="fl-route" d="M246 380 H 450 V 600 H 502 M750 600 H 810 V 365 H 862 M1110 365 H 1350" fill="none" stroke="none"/>
+          <circle r="3" fill="#c4b5fd"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#fl-route"/></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;1;1;0;0;1;1;0;0;1;1;0" keyTimes="0;.03;.3;.33;.36;.4;.66;.69;.72;.76;.97;1"/></circle>
+        </g>
+      </svg>
+
+      <!-- Nó 1 · Página de captura -->
+      <div class="fnode fnode--1" style="--i:0">
+        <span class="fnode__label">Página captura <em>·</em> VSL</span>
+        <div class="fcard fcard--vsl">
+          <b class="fcard__vsl-title">Assista até o final <span aria-hidden="true">👇</span></b>
+          <div class="fcard__video"><i class="fcard__play"></i></div>
+          <span class="sk sk--l"></span><span class="sk sk--m"></span><span class="sk sk--l" style="width:88%"></span>
+          <span class="fcard__btn fcard__btn--violet">Quero acesso</span>
+          <span class="sk sk--m" style="width:66%"></span>
+        </div>
+        <div class="fpills"><span>visitas <b class="is-green">12.419</b></span><span>avanço <b class="is-yellow">38%</b></span></div>
+      </div>
+
+      <span class="fpill fpill--route"><span class="fpill__txt">Multiadquirência</span></span>
+
+      <!-- Nó 2A · Adquirente A -->
+      <div class="fnode fnode--2a" style="--i:1">
+        <span class="fnode__label">Adquirente A</span>
+        <div class="fcard fcard--acq">
+          <div class="fcard__head"><b>Adquirente A</b><span class="fcard__st"><i class="st st--a1">Processando</i><i class="st st--a2 is-bad">Recusado</i></span></div>
+          <span class="sk sk--l"></span><span class="sk sk--m"></span>
+          <div class="fcard__route fcard__route--fail">Roteando para B <em>→</em></div>
+        </div>
+        <div class="fpills"><span>tentativa <b>1</b></span><span>conversão <b class="is-green">5,0%</b></span></div>
+      </div>
+
+      <!-- Nó 2B · Adquirente B (assumiu) -->
+      <div class="fnode fnode--2b" style="--i:2">
+        <span class="fnode__label">Adquirente B <em>|</em> Assumiu</span>
+        <div class="fcard fcard--acq is-winner">
+          <div class="fcard__head"><b>Adquirente B</b><span class="fcard__st"><i class="st st--b1">Standby</i><i class="st st--b2">Processando</i><i class="st st--b3 is-ok">Aprovado</i></span></div>
+          <span class="sk sk--l"></span><span class="sk sk--m"></span>
+          <div class="fcard__route fcard__route--ok">Transação aprovada <em>✓</em></div>
+        </div>
+        <div class="fpills"><span>tentativa <b>2</b></span><span>conversão <b class="is-green">9,3%</b></span></div>
+      </div>
+
+      <!-- Nó 3 · Recuperação inteligente -->
+      <div class="fnode fnode--3" style="--i:3">
+        <span class="fnode__label">Recuperação inteligente</span>
+        <div class="fcard">
+          <span class="fcard__tag">Cartão recusado</span>
+          <p class="fcard__text">Detectamos a recusa. A Scalefy tenta de novo com regras inteligentes:</p>
+          <ol class="rec" aria-hidden="true">
+            <li class="rec__step rec__step--1"><i class="rec__ic rec__ic--x"></i><span>Pagamento recusado</span></li>
+            <li class="rec__step rec__step--2"><i class="rec__ic rec__ic--spin"></i><span>Scalefy detecta</span></li>
+            <li class="rec__step rec__step--3"><i class="rec__ic rec__ic--retry"></i><span>Nova tentativa</span></li>
+            <li class="rec__step rec__step--4"><i class="rec__ic rec__ic--ok"></i><span>Pagamento aprovado</span></li>
+            <span class="rec__bar"></span>
+          </ol>
+          <span class="fcard__btn fcard__btn--light">Reprocessar agora</span>
+        </div>
+        <div class="fpills"><span>recuperação <b class="is-green">ativa</b></span></div>
+      </div>
+
+      <span class="fpill fpill--ok"><span class="fpill__txt">Venda aprovada</span></span>
+
+      <!-- Nó 4 · Pagamento aprovado -->
+      <div class="fnode fnode--4" style="--i:4">
+        <span class="fnode__label">Pagamento aprovado</span>
+        <div class="fcard fcard--ok">
+          <i class="fcard__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i>
+          <b class="fcard__title">Pagamento aprovado!</b>
+          <b class="fcard__amount">R$ 594,00</b>
+          <small class="fcard__sub">pix · cartão · boleto</small>
+          <span class="sk sk--l"></span><span class="sk sk--s"></span>
+          <div class="fcard__next"><span>Próxima cobrança</span><b>dia 18</b><i class="fcard__next-dot"></i></div>
+        </div>
+        <div class="fpills"><span>conversão do funil <b class="is-green">39%</b></span></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Saída da galáxia: o preto clareia sutilmente, o glow se espalha e uma órbita atravessa para a seção clara -->
+    <div class="orbital__exit" aria-hidden="true">
+      <svg class="orbital__exit-arc" viewBox="0 0 1000 400" preserveAspectRatio="none">
+        <defs><linearGradient id="exit-g" x1="1" x2="0"><stop offset="0" stop-color="#d946ef" stop-opacity="0"/><stop offset=".45" stop-color="#c4b5fd" stop-opacity=".7"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".9"/></linearGradient></defs>
+        <path id="exit-path" d="M1040 120 C 760 60, 420 150, 180 300 C 110 344, 50 380, -20 420" fill="none" stroke="url(#exit-g)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+        <circle r="2.4" fill="#e9e4ff"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#exit-path"/></animateMotion></circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MÉTODOS + INFRAESTRUTURA (off-white) -->
+<section class="paper" id="infraestrutura">
+  <svg class="orbit-line orbit-line--infra" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path id="ol-infra" d="M-20 -10 C 120 70, 300 90, 520 70 C 700 55, 780 300, 1020 300" fill="none" stroke="url(#ol-g)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <circle r="2.2" fill="#c4b5fd"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#ol-infra"/></animateMotion></circle>
+  </svg>
+  <ul class="services reveal" aria-label="Meios de pagamento e recursos">
+    <li>Pix</li><li>Cartão</li><li>Boleto</li><li>API</li><li>Checkout</li><li>Links</li>
+  </ul>
+
+  <div class="base">
+    <div class="base__bleed" aria-hidden="true"></div>
+    <div class="container base__grid">
+      <div class="base__copy">
+        <p class="base__eyebrow reveal">Infraestrutura de pagamentos</p>
+        <h2 class="base__title reveal" data-delay="40">
+          <span class="light">A base por trás da</span><br>
+          <strong>sua escala.</strong>
+        </h2>
+        <p class="base__text reveal" data-delay="80">
+          Uma infraestrutura de pagamentos construída para operações que precisam crescer com <strong>estabilidade</strong>, <strong>velocidade</strong> e <strong>segurança</strong>.
+        </p>
+        <ul class="base__checks reveal" data-delay="120" aria-label="Diferenciais">
+          <li>Pix, cartão e boleto em uma só integração</li>
+          <li>Multiadquirência com roteamento automático</li>
+          <li>API, webhooks e checkout prontos para escalar</li>
+        </ul>
+      </div>
+
+      <!-- Composição: esfera cromada escura, anéis de luz, refração e luz volumétrica sobre off-white -->
+      <div class="base__visual reveal" data-delay="120" aria-hidden="true">
+        <div class="composition" data-parallax="0.035">
+          <div class="composition__light"></div>
+          <div class="composition__grid"></div>
+          <svg class="composition__rings" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="ring-1" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6" stop-opacity="1"/><stop offset="1" stop-color="#d946ef" stop-opacity="0"/></linearGradient>
+              <linearGradient id="ring-2" x1="1" x2="0"><stop offset="0" stop-color="#d946ef" stop-opacity="0"/><stop offset=".5" stop-color="#c026d3" stop-opacity=".9"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g class="composition__ring composition__ring--1">
+              <path id="cr1" d="M70 300a330 92 0 1 0 660 0a330 92 0 1 0-660 0" fill="none" stroke="url(#ring-1)" stroke-width="2"/>
+              <circle r="4" fill="#7c3aed"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#cr1"/></animateMotion></circle>
+              <circle r="2.6" fill="#e879f9"><animateMotion dur="14s" begin="-7s" repeatCount="indefinite"><mpath href="#cr1"/></animateMotion></circle>
+            </g>
+            <g class="composition__ring composition__ring--2">
+              <path id="cr2" d="M150 300a250 62 0 1 0 500 0a250 62 0 1 0-500 0" fill="none" stroke="url(#ring-2)" stroke-width="1.4"/>
+              <circle r="3" fill="#a78bfa"><animateMotion dur="10s" begin="-3s" repeatCount="indefinite"><mpath href="#cr2"/></animateMotion></circle>
+            </g>
+          </svg>
+          <div class="composition__tags">
+            <span class="composition__tag composition__tag--1"><i></i>Pagamento aprovado</span>
+            <span class="composition__tag composition__tag--2"><i></i>Repasse liberado</span>
+          </div>
+          <div class="chrome chrome--lg">
+            <span class="chrome__body"></span>
+            <span class="chrome__reflect"></span>
+            <span class="chrome__spec"></span>
+            <span class="chrome__rim"></span>
+          </div>
+          <div class="composition__shadow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ PILARES — 3 sistemas vivos (globo, meios de pagamento, escala) -->
+  <div class="container pillars" id="pilares">
+    <h2 class="pillars__title reveal">Quem escala precisa de uma <span class="hl-ink">infraestrutura à altura.</span></h2>
+
+    <div class="pillars__grid">
+      <!-- CARD 01 — Infraestrutura global -->
+      <article class="pillar pillar--globe reveal" data-delay="0" data-pillar>
+        <div class="pillar__art" aria-hidden="true">
+          <div class="lyr lyr--back" style="--d: 4">
+            <span class="pg__halo"></span>
+            <svg class="pg__orbit pg__orbit--1" viewBox="0 0 320 320"><defs><linearGradient id="pg-o1" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6" stop-opacity=".85"/><stop offset="1" stop-color="#d946ef" stop-opacity="0"/></linearGradient></defs><g class="pg__spin pg__spin--a"><path id="pgp1" d="M20 160a140 46 0 1 0 280 0a140 46 0 1 0-280 0" fill="none" stroke="url(#pg-o1)" stroke-width="1.3"/><circle r="2.4" fill="#7c3aed"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#pgp1"/></animateMotion></circle><circle r="1.8" fill="#d946ef"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite"><mpath href="#pgp1"/></animateMotion></circle></g></svg>
+          </div>
+          <div class="lyr lyr--mid" style="--d: 9">
+            <span class="pg__core"></span>
+            <div class="pg__globe">
+              <span class="pg__energy"></span>
+              <svg class="pg__lines" viewBox="0 0 200 200">
+                <ellipse cx="100" cy="100" rx="98" ry="98" fill="none" stroke="rgba(124,58,237,.3)" stroke-width=".8"/>
+                <ellipse cx="100" cy="100" rx="98" ry="30" fill="none" stroke="rgba(124,58,237,.3)" stroke-width=".7"/>
+                <ellipse cx="100" cy="100" rx="98" ry="62" fill="none" stroke="rgba(124,58,237,.24)" stroke-width=".7"/>
+                <g stroke="rgba(124,58,237,.34)" stroke-width=".8" fill="none">
+                  <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="14s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+                  <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="14s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+                  <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="14s" begin="-7s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="14s" begin="-7s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+                  <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="14s" begin="-7s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="14s" begin="-7s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+                  <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="14s" begin="-3.5s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="14s" begin="-3.5s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+                  <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="14s" begin="-3.5s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="14s" begin="-3.5s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+                  <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="14s" begin="-10.5s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="14s" begin="-10.5s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+                  <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="14s" begin="-10.5s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="14s" begin="-10.5s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+                </g>
+              </svg>
+              <span class="pg__pulse" style="--x: 36%; --y: 40%; --t: 0s"></span>
+              <span class="pg__pulse" style="--x: 64%; --y: 58%; --t: 2.1s"></span>
+              <span class="pg__pulse" style="--x: 48%; --y: 72%; --t: 4.3s"></span>
+              <span class="pg__glass"></span>
+              <span class="pg__spec"></span>
+            </div>
+            <span class="pg__shadow"></span>
+          </div>
+          <div class="lyr lyr--front" style="--d: 16">
+            <svg class="pg__orbit pg__orbit--2" viewBox="0 0 320 320"><g class="pg__spin pg__spin--b"><path id="pgp2" d="M40 160a120 34 0 1 0 240 0a120 34 0 1 0-240 0" fill="none" stroke="url(#pg-o1)" stroke-width="1"/><circle r="2" fill="#e9e4ff"><animateMotion dur="13s" repeatCount="indefinite"><mpath href="#pgp2"/></animateMotion></circle></g></svg>
+            <span class="pg__toast pg__toast--1"><i></i>Pagamento aprovado</span>
+            <span class="pg__toast pg__toast--2"><i></i>Venda realizada</span>
+            <span class="pg__toast pg__toast--3"><i></i>Pagamento recebido</span>
+          </div>
+        </div>
+        <h3>Uma infraestrutura para diferentes operações.</h3>
+        <p>Estrutura preparada para acompanhar diferentes modelos de negócio em uma experiência integrada e eficiente.</p>
+      </article>
+
+      <!-- CARD 02 — Meios de pagamento -->
+      <article class="pillar pillar--pay reveal" data-delay="90" data-pillar>
+        <div class="pillar__art" aria-hidden="true">
+          <div class="lyr lyr--back" style="--d: 4">
+            <span class="pp__halo"></span>
+            <svg class="pp__flow" viewBox="0 0 320 320">
+              <defs><linearGradient id="pp-l" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".1"/><stop offset="1" stop-color="#d946ef" stop-opacity=".5"/></linearGradient></defs>
+              <path id="ppA" d="M78 112 C 110 150, 130 200, 160 230" fill="none" stroke="url(#pp-l)" stroke-width="1" stroke-dasharray="2 5"/>
+              <path id="ppB" d="M244 96 C 214 140, 190 196, 160 230" fill="none" stroke="url(#pp-l)" stroke-width="1" stroke-dasharray="2 5"/>
+              <path id="ppOut" d="M160 232 C 160 250, 160 264, 160 280" fill="none" stroke="rgba(124,58,237,.35)" stroke-width="1" stroke-dasharray="2 5"/>
+              <circle class="pp__dot" r="3" fill="#a78bfa"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.28;1"><mpath href="#ppA"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.04;.26;.3;1"/></circle>
+              <circle class="pp__dot" r="3" fill="#e879f9"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.28;1"><mpath href="#ppB"/></animateMotion><animate attributeName="opacity" dur="9s" begin="-4.5s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.04;.26;.3;1"/></circle>
+              <circle class="pp__dot" r="2.6" fill="#34d399"><animateMotion dur="4.5s" begin="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.3;1"><mpath href="#ppOut"/></animateMotion><animate attributeName="opacity" dur="4.5s" begin="2.6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.05;.28;.34;1"/></circle>
+            </svg>
+          </div>
+          <div class="lyr lyr--mid" style="--d: 9">
+            <span class="pp__node"><b>Scalefy</b></span>
+            <span class="pp__ok"><i></i>Aprovado</span>
+          </div>
+          <div class="lyr lyr--front" style="--d: 14">
+            <div class="pp__tile pp__tile--pix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 12l9 9 9-9-9-9Z"/><path d="M8.5 12 12 8.5l3.5 3.5L12 15.5 8.5 12Z"/></svg><span>Pix</span></div>
+            <div class="pp__tile pp__tile--card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18M7 14.5h3"/></svg><span>Cartão</span></div>
+            <div class="pp__tile pp__tile--boleto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg><span>Boleto</span></div>
+            <span class="pp__shadow pp__shadow--pix"></span><span class="pp__shadow pp__shadow--card"></span><span class="pp__shadow pp__shadow--boleto"></span>
+          </div>
+        </div>
+        <h3>Mais formas de pagar. Menos barreiras para vender.</h3>
+        <p>Pix, cartão e boleto integrados a uma experiência de pagamento simples, rápida e preparada para conversão.</p>
+      </article>
+
+      <!-- CARD 03 — Escala -->
+      <article class="pillar pillar--growth reveal" data-delay="180" data-pillar>
+        <div class="pillar__art" aria-hidden="true">
+          <div class="lyr lyr--back" style="--d: 4">
+            <span class="pc__halo"></span>
+            <svg class="pc__orbit" viewBox="0 0 320 320"><g class="pg__spin pg__spin--a"><ellipse cx="160" cy="176" rx="132" ry="38" fill="none" stroke="url(#pg-o1)" stroke-width="1"/></g></svg>
+          </div>
+          <div class="lyr lyr--mid" style="--d: 9">
+            <div class="pc__bars">
+              <span class="pc__bar" style="--i: 0; --h: 30%; --x: .12"><i></i></span>
+              <span class="pc__bar" style="--i: 1; --h: 44%; --x: .3"><i></i></span>
+              <span class="pc__bar" style="--i: 2; --h: 58%; --x: .48"><i></i></span>
+              <span class="pc__bar" style="--i: 3; --h: 72%; --x: .66"><i></i></span>
+              <span class="pc__bar" style="--i: 4; --h: 90%; --x: .84"><i></i></span>
+            </div>
+            <span class="pc__floor"></span>
+          </div>
+          <div class="lyr lyr--front" style="--d: 14">
+            <svg class="pc__line" viewBox="0 0 320 240" preserveAspectRatio="none">
+              <defs><linearGradient id="pc-l" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".3"/><stop offset=".6" stop-color="#7c3aed"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>
+              <path class="pc__path" d="M22 196 C 80 190, 120 160, 160 126 S 240 60, 292 34" fill="none" stroke="url(#pc-l)" stroke-width="2.6" stroke-linecap="round" pathLength="1"/>
+              <path class="pc__arrow" d="M268 34 L 292 34 L 292 58" fill="none" stroke="#d946ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-45 292 34) translate(4 -4)"/>
+            </svg>
+            <span class="pc__dot"></span>
+          </div>
+        </div>
+        <h3>Infraestrutura preparada para escalar.</h3>
+        <p>Tecnologia construída para acompanhar operações em crescimento com performance, estabilidade e segurança.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRODUTO — Checkout + Atendimento (off-white, renders 3D próprios) -->
+<section class="paper product" id="produto">
+  <!-- Linha orbital: a órbita vira uma linha violeta fina passando atrás dos renders (Checkout → Scalefy → Atendimento) -->
+  <svg class="orbit-line" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="ol-g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0"/><stop offset=".2" stop-color="#7c3aed" stop-opacity=".45"/><stop offset=".8" stop-color="#d946ef" stop-opacity=".45"/><stop offset="1" stop-color="#d946ef" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path id="ol-path" d="M-20 300 L 420 300 C 520 300, 560 236, 700 236 C 840 236, 860 300, 1020 300 L 1020 300 M -20 700 C 140 700, 180 760, 330 760 C 480 760, 520 700, 1020 700"
+          fill="none" stroke="url(#ol-g)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path id="ol-mid" d="M 1020 300 C 900 300, 700 420, 500 500 C 300 580, 100 700, -20 700" fill="none" stroke="url(#ol-g)" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".7"/>
+    <circle r="2.4" fill="#c4b5fd"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#ol-path"/></animateMotion></circle>
+    <circle r="2" fill="#d946ef"><animateMotion dur="12s" begin="-4s" repeatCount="indefinite"><mpath href="#ol-mid"/></animateMotion></circle>
+    <circle r="1.8" fill="#c4b5fd"><animateMotion dur="16s" begin="-9s" repeatCount="indefinite"><mpath href="#ol-path"/></animateMotion></circle>
+  </svg>
+
+  <!-- ---------- Linha 1: Checkout ---------- -->
+  <div class="container prod prod--checkout">
+    <div class="prod__intro">
+      <p class="eyebrow-ink reveal">Scalefy Checkout</p>
+      <h2 class="prod__title reveal" data-delay="60"><span class="hl-ink">Checkout otimizado</span> para transformar mais acessos em vendas.</h2>
+    </div>
+
+    <div class="prod__visual" data-scene>
+      <div class="scene scene--checkout" aria-label="Render 3D: globo de vidro com órbita, janela de checkout Scalefy e cartão Scalefy">
+        <span class="scene__light"></span>
+
+        <!-- Globo de vidro + energia violeta + linhas orbitais -->
+        <div class="globe">
+          <span class="globe__energy"></span>
+          <svg class="globe__lines" viewBox="0 0 200 200" aria-hidden="true">
+            <ellipse cx="100" cy="100" rx="98" ry="98" fill="none" stroke="rgba(124,58,237,.28)" stroke-width=".8"/>
+            <ellipse cx="100" cy="100" rx="98" ry="32" fill="none" stroke="rgba(124,58,237,.3)" stroke-width=".7"/>
+            <ellipse cx="100" cy="100" rx="98" ry="64" fill="none" stroke="rgba(124,58,237,.24)" stroke-width=".7"/>
+            <ellipse cx="100" cy="100" rx="98" ry="90" fill="none" stroke="rgba(124,58,237,.18)" stroke-width=".7"/>
+            <!-- meridianos girando (SMIL): metade esquerda encolhe, metade direita cresce -->
+            <g stroke="rgba(124,58,237,.34)" stroke-width=".8" fill="none">
+              <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="16s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+              <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="16s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+              <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="16s" begin="-8s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="16s" begin="-8s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+              <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="16s" begin="-8s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="16s" begin="-8s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+              <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="16s" begin="-4s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="16s" begin="-4s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+              <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="16s" begin="-4s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="16s" begin="-4s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+              <path d="M100 2 A98 98 0 0 0 100 198"><animate attributeName="d" dur="16s" begin="-12s" repeatCount="indefinite" values="M100 2 A98 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198;M100 2 A0 98 0 0 0 100 198"/><animate attributeName="opacity" dur="16s" begin="-12s" repeatCount="indefinite" values="0;1;.9;0;0" keyTimes="0;.1;.45;.5;1"/></path>
+              <path d="M100 2 A0 98 0 0 1 100 198"><animate attributeName="d" dur="16s" begin="-12s" repeatCount="indefinite" values="M100 2 A0 98 0 0 1 100 198;M100 2 A0 98 0 0 1 100 198;M100 2 A98 98 0 0 1 100 198"/><animate attributeName="opacity" dur="16s" begin="-12s" repeatCount="indefinite" values="0;0;.9;1;0" keyTimes="0;.5;.55;.9;1"/></path>
+            </g>
+          </svg>
+          <span class="globe__glass"></span>
+          <span class="globe__spec"></span>
+        </div>
+        <!-- Órbita atravessando o globo, com pontos de luz -->
+        <svg class="globe-orbit" viewBox="0 0 320 320" aria-hidden="true">
+          <defs><linearGradient id="go-g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0"/><stop offset=".5" stop-color="#9333ea" stop-opacity=".8"/><stop offset="1" stop-color="#d946ef" stop-opacity="0"/></linearGradient></defs>
+          <g class="globe-orbit__g">
+            <path id="go-path" d="M12 160a148 44 0 1 0 296 0a148 44 0 1 0-296 0" fill="none" stroke="url(#go-g)" stroke-width="1.2"/>
+            <circle r="2.4" fill="#7c3aed"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#go-path"/></animateMotion></circle>
+            <circle r="1.8" fill="#d946ef"><animateMotion dur="11s" begin="-5.5s" repeatCount="indefinite"><mpath href="#go-path"/></animateMotion></circle>
+          </g>
+        </svg>
+        <span class="shadow shadow--globe"></span>
+
+        <!-- Janela de checkout em placa de vidro -->
+        <div class="glass-checkout">
+          <header class="glass-checkout__head">
+            <strong>Checkout</strong>
+            <span class="glass-checkout__safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Ambiente seguro</span>
+          </header>
+          <div class="glass-checkout__total">
+            <div><small>Total</small><strong>R$ 338,82</strong></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </div>
+          <div class="glass-checkout__method">
+            <small>Método de pagamento</small>
+            <div class="glass-checkout__card"><i></i><span>•••• •••• •••• 1287</span><b>⌄</b></div>
+          </div>
+          <span class="glass-checkout__pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagar agora</span>
+          <span class="glass-checkout__sheen"></span>
+        </div>
+        <span class="shadow shadow--checkout"></span>
+
+        <!-- Cartão Scalefy premium (branco/prateado translúcido) -->
+        <div class="silver-card">
+          <span class="silver-card__chip"></span>
+          <span class="silver-card__nfc"><i></i><i></i><i></i></span>
+          <svg class="silver-card__mark" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="28" ry="9.5" transform="rotate(-24 32 32)" fill="none" stroke="#9333ea" stroke-opacity=".55" stroke-width="1.6"/><path d="M42.5 20.5C40 14.5 25 14.5 25 22c0 8.5 17 8.5 17 18.5 0 8-14.5 8.5-18 2" fill="none" stroke="#7c3aed" stroke-width="4.2" stroke-linecap="round"/></svg>
+          <span class="silver-card__num">5472 5600 •••• 4210</span>
+          <span class="silver-card__name">Scalefy</span>
+          <span class="silver-card__sheen"></span>
+        </div>
+        <span class="shadow shadow--card"></span>
+      </div>
+    </div>
+
+    <div class="prod__body">
+      <p class="prod__text reveal" data-delay="120">Uma experiência de pagamento rápida, intuitiva e preparada para reduzir atritos durante a compra.</p>
+      <ul class="checks reveal" data-delay="180">
+        <li>Experiência de pagamento otimizada</li>
+        <li>Pix, cartão e boleto</li>
+        <li>Checkout responsivo</li>
+        <li>Integração com a infraestrutura Scalefy</li>
+      </ul>
+      <a class="btn btn--primary btn--lg reveal" data-delay="240" href="#cta" data-action="contact">Conhecer o checkout <span class="chev" aria-hidden="true">›</span></a>
+    </div>
+  </div>
+
+  <!-- ---------- Linha 2: Atendimento (composição invertida) ---------- -->
+  <div class="container prod prod--support">
+    <div class="prod__intro">
+      <p class="eyebrow-ink reveal">Scalefy Support</p>
+      <h2 class="prod__title reveal" data-delay="60">Atendimento para quem leva <span class="hl-ink">escala</span> a sério.</h2>
+    </div>
+
+    <div class="prod__visual" data-scene>
+      <div class="scene scene--support" aria-label="Render 3D: figura humana abstrata em vidro e painel Scalefy Support">
+        <span class="scene__light scene__light--left"></span>
+
+        <!-- Figura humana abstrata em vidro -->
+        <div class="figure">
+          <span class="figure__head"><i></i></span>
+          <span class="figure__neck"></span>
+          <span class="figure__torso"><i></i></span>
+          <span class="figure__base"></span>
+        </div>
+        <span class="shadow shadow--figure"></span>
+
+        <!-- Painel Scalefy Support -->
+        <div class="glass-support">
+          <header class="glass-support__head">
+            <span class="glass-support__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M12 21h4"/></svg></span>
+            <div><strong>Scalefy Support</strong><small>Suporte à altura da sua operação</small></div>
+          </header>
+          <ul class="glass-support__list">
+            <li><i class="gs-ic gs-ic--bolt"></i><div><strong>Atendimento prioritário</strong><small>Sua solicitação é nossa prioridade</small></div></li>
+            <li><i class="gs-ic gs-ic--user"></i><div><strong>Especialistas</strong><small>Suporte preparado para ajudar</small></div></li>
+            <li><i class="gs-ic gs-ic--eye"></i><div><strong>Acompanhamento</strong><small>Sua operação acompanhada de perto</small></div></li>
+            <li><i class="gs-ic gs-ic--check"></i><div><strong>Suporte ágil</strong><small>Respostas e resolução</small></div></li>
+          </ul>
+          <footer class="glass-support__foot"><i></i>Experiência Scalefy</footer>
+          <span class="glass-support__sheen"></span>
+        </div>
+        <span class="shadow shadow--support"></span>
+      </div>
+    </div>
+
+    <div class="prod__body">
+      <p class="prod__text reveal" data-delay="120">Uma operação em crescimento precisa de suporte à altura. Conte com uma estrutura preparada para acompanhar sua operação e ajudar quando você precisar.</p>
+      <ul class="checks checks--2col reveal" data-delay="180">
+        <li>Atendimento prioritário</li>
+        <li>Suporte especializado</li>
+        <li>Acompanhamento da operação</li>
+        <li>Resolução ágil</li>
+      </ul>
+      <a class="btn btn--primary btn--lg reveal" data-delay="240" href="#cta" data-action="contact">Falar com o time <span class="chev" aria-hidden="true">›</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CHECKOUT MOBILE — texto + mockup de celular (estilo editorial escuro) -->
+<section class="mobilecko" id="numeros" data-cosmos="dark" data-cosmos-strength=".25">
+  <div class="mobilecko__glow" aria-hidden="true"></div>
+  <div class="container mobilecko__grid">
+    <div class="mobilecko__copy">
+      <p class="orbital__label reveal">Checkout de alta conversão</p>
+      <h2 class="orbital__title reveal" data-delay="60">Veja exatamente onde<br>sua venda é aprovada</h2>
+      <p class="orbital__sub reveal" data-delay="120">O <b>checkout Scalefy</b> foi construído para reduzir atrito em cada etapa: identificação rápida, método de pagamento em um toque e confirmação instantânea, com <b>Pix, cartão e boleto</b> na mesma tela.</p>
+      <ul class="orbital__checks reveal" data-delay="180" aria-label="Benefícios">
+        <li>Checkout responsivo em qualquer tela</li>
+        <li>Pagamento em poucos toques</li>
+        <li>Confirmação em tempo real</li>
+      </ul>
+    </div>
+
+    <div class="mobilecko__visual reveal" data-delay="160" aria-hidden="true">
+      <div class="phone">
+        <div class="phone__screen">
+          <header class="phone__head"><b>Scalefy<small>.io</small></b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Ambiente seguro</span></header>
+          <div class="phone__offer">Oferta especial <i>·</i> termina em <kbd>09:58</kbd></div>
+          <div class="phone__product"><i></i><div><span class="sk sk--l"></span><span class="sk sk--s"></span></div><em><span class="sk sk--s"></span><span class="sk sk--s"></span></em></div>
+
+          <div class="phone__block phone__block--1">
+            <span class="phone__pin" style="--n:'1'"></span>
+            <div class="phone__field"><span class="sk sk--m"></span></div>
+            <div class="phone__field"><span class="sk sk--m"></span></div>
+          </div>
+
+          <div class="phone__block phone__block--2">
+            <span class="phone__pin phone__pin--r" style="--n:'2'"></span>
+            <div class="phone__methods"><b class="is-on">Pix</b><b>Cartão</b><b>Boleto</b></div>
+            <div class="phone__field"><span class="sk sk--l"></span></div>
+          </div>
+
+          <div class="phone__block phone__block--3">
+            <span class="phone__pin" style="--n:'3'"></span>
+            <div class="phone__total"><span>Total</span><b>R$ 497,00</b></div>
+            <div class="phone__pay">Pagar agora</div>
+            <div class="phone__ok"><i></i>Pagamento aprovado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PLAYERS SCALEFY (depoimentos, editorial premium) -->
+<section class="paper players" id="depoimentos">
+  <div class="container">
+    <div class="players__head">
+      <p class="eyebrow-ink reveal">Quem escala, escolhe estrutura</p>
+      <h2 class="players__title reveal" data-delay="60"><span class="light">Grandes operações já estão</span> <br>no ecossistema Scalefy.</h2>
+      <p class="players__sub reveal" data-delay="120">Players que movimentam milhões no digital e sabem que infraestrutura também faz parte da escala.</p>
+    </div>
+
+    <!--
+      Para adicionar um player: duplique um <article class="player"> e troque foto, nome, @, descrição,
+      depoimento e o(s) indicador(es). A grade se ajusta sozinha (2 por linha no desktop, 1 no mobile).
+      Fotos: assets/players/<nome>.jpg — use object-position no atributo style para enquadrar o rosto.
+    -->
+    <div class="players__marquee" id="playersMarquee">
+    <div class="players__track" id="playersTrack">
+      <article class="player reveal" data-delay="0" data-tilt>
+        <div class="player__photo">
+          <img src="assets/players/marcos-nickse.jpg" alt="Marcos Nickse" loading="lazy" decoding="async" width="1100" height="1160" style="object-position: 28% 22%" data-parallax="0.035">
+          <span class="player__shade"></span>
+          <span class="player__line"></span>
+        </div>
+        <div class="player__body">
+          <header class="player__id">
+            <h3>Marcos Nickse</h3>
+            <a class="player__handle" href="https://instagram.com/marcosznickse" target="_blank" rel="noopener">@marcosznickse</a>
+            <span class="player__role">Empresário &amp; Player de Low Ticket</span>
+          </header>
+          <blockquote class="player__quote">
+            <p>“Quando você começa a escalar de verdade, pagamento deixa de ser só checkout e passa a fazer parte da estratégia da operação. A Scalefy chega para acompanhar esse nível de escala, com performance, estabilidade e estrutura para quem joga grande.”</p>
+          </blockquote>
+          <ul class="player__results">
+            <li>+R$ 30 milhões faturados</li>
+            <li class="is-secondary">Fundador do Evolua360 — um dos maiores apps fitness do Brasil</li>
+            <li class="is-secondary">Player Revelação UTMify</li>
+          </ul>
+        </div>
+        <span class="player__glow" aria-hidden="true"></span>
+      </article>
+
+      <article class="player reveal" data-delay="120" data-tilt>
+        <div class="player__photo">
+          <img src="assets/players/lucas-ferraz.jpg" alt="Lucas Ferraz" loading="lazy" decoding="async" width="554" height="554" style="object-position: 50% 30%" data-parallax="0.035">
+          <span class="player__shade"></span>
+          <span class="player__line"></span>
+        </div>
+        <div class="player__body">
+          <header class="player__id">
+            <h3>Lucas Ferraz</h3>
+            <a class="player__handle" href="https://instagram.com/olucaoferraz" target="_blank" rel="noopener">@olucaoferraz</a>
+            <span class="player__role">Infoprodutor &amp; Player do Mercado Digital</span>
+          </header>
+          <blockquote class="player__quote">
+            <p>“Depois de múltiplos milhões em vendas, você entende que cada detalhe da operação impacta o resultado. Ter uma infraestrutura de pagamentos preparada para volume, estabilidade e crescimento faz toda diferença. É isso que buscamos na Scalefy.”</p>
+          </blockquote>
+          <ul class="player__results">
+            <li>Múltiplos milhões faturados</li>
+            <li class="is-secondary">Player Revelação UTMify</li>
+            <li class="is-secondary">Um dos maiores players da Kiwify</li>
+            <li class="is-secondary">Podcast no YouTube</li>
+          </ul>
+        </div>
+        <span class="player__glow" aria-hidden="true"></span>
+      </article>
+
+      <article class="player reveal" data-delay="0" data-tilt>
+        <div class="player__photo">
+          <img src="assets/players/rafael-mwr.jpg" alt="Rafael MWR" loading="lazy" decoding="async" width="1100" height="889" style="object-position: 46% 26%" data-parallax="0.035">
+          <span class="player__shade"></span>
+          <span class="player__line"></span>
+        </div>
+        <div class="player__body">
+          <header class="player__id">
+            <h3>Rafael MWR</h3>
+            <a class="player__handle" href="https://instagram.com/rafaelmwr" target="_blank" rel="noopener">@rafaelmwr</a>
+            <span class="player__role">Player de Drop &amp; Infoprodutos</span>
+          </header>
+          <blockquote class="player__quote">
+            <p>“Escalar milhões em diferentes mercados exige mais do que uma boa oferta. Quando o volume cresce, você precisa de uma estrutura de pagamentos que acompanhe a operação. A Scalefy entra justamente para trazer performance, estabilidade e tecnologia para quem quer continuar crescendo.”</p>
+          </blockquote>
+          <ul class="player__results">
+            <li>Múltiplos milhões faturados</li>
+            <li class="is-secondary">Experiência em Drop &amp; Infoprodutos</li>
+          </ul>
+        </div>
+        <span class="player__glow" aria-hidden="true"></span>
+      </article>
+
+      <article class="player reveal" data-delay="120" data-tilt>
+        <div class="player__photo">
+          <img src="assets/players/ale-ferreira.jpg" alt="Ale Ferreira" loading="lazy" decoding="async" width="1100" height="1138" style="object-position: 50% 42%" data-parallax="0.035">
+          <span class="player__shade"></span>
+          <span class="player__line"></span>
+        </div>
+        <div class="player__body">
+          <header class="player__id">
+            <h3>Ale Ferreira</h3>
+            <a class="player__handle" href="https://instagram.com/aleferreirabr" target="_blank" rel="noopener">@aleferreirabr</a>
+            <span class="player__role">Empresário &amp; Fundador de Agência de Conteúdo</span>
+          </header>
+          <blockquote class="player__quote">
+            <p>“Quando você trabalha com grandes empresários, entende que crescimento precisa vir acompanhado de estrutura. Para escalar uma operação de milhões, cada parte do negócio precisa acompanhar o mesmo nível de exigência. A Scalefy representa exatamente isso no pagamento: tecnologia, performance e estrutura para crescer.”</p>
+          </blockquote>
+          <ul class="player__results">
+            <li>Múltiplos milhões faturados</li>
+            <li class="is-secondary">À frente de uma das maiores agências de conteúdo para empresários</li>
+          </ul>
+        </div>
+        <span class="player__glow" aria-hidden="true"></span>
+      </article>
+
+      <article class="player reveal" data-delay="240" data-tilt>
+        <div class="player__photo">
+          <img src="assets/players/rafa-roy.jpg" alt="Rafa Roy" loading="lazy" decoding="async" width="1100" height="1150" style="object-position: 58% 28%" data-parallax="0.035">
+          <span class="player__shade"></span>
+          <span class="player__line"></span>
+        </div>
+        <div class="player__body">
+          <header class="player__id">
+            <h3>Rafa Roy</h3>
+            <a class="player__handle" href="https://instagram.com/rafaroy" target="_blank" rel="noopener">@rafaroy</a>
+            <span class="player__role">Empresário &amp; Fundador da Growy AI</span>
+          </header>
+          <blockquote class="player__quote">
+            <p>“Crescimento de verdade exige processos, tecnologia e uma infraestrutura capaz de acompanhar o ritmo da operação. Depois de construir empresas que movimentam milhões, fica claro que cada etapa precisa estar preparada para escala. A Scalefy chega para ser essa estrutura no pagamento: performance, tecnologia e estabilidade para continuar crescendo.”</p>
+          </blockquote>
+          <ul class="player__results">
+            <li>Múltiplos milhões faturados através de suas empresas</li>
+            <li class="is-secondary">Fundador da Growy AI — uma das maiores agências de crescimento com IA do mercado</li>
+          </ul>
+        </div>
+        <span class="player__glow" aria-hidden="true"></span>
+      </article>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SIMULADOR DE TAXAS (comparação) -->
+<section class="sim" id="cta" data-cosmos="dark" data-cosmos-strength=".2">
+  <div class="container">
+    <div class="sim__head">
+      <h2 class="sim__title reveal">Taxas feitas para quem <span class="hl">escala.</span></h2>
+      <p class="sim__sub reveal" data-delay="60">Aqui, sua operação é tratada como negócio, não como teste.</p>
+      <ul class="sim__checks reveal" data-delay="120" aria-label="Diferenciais"><li>Taxas competitivas</li><li>Reserva zero no Pix e no cartão</li><li>Transparência total</li></ul>
+    </div>
+
+    <div class="sim__grid">
+      <div class="sim__panel reveal" data-delay="160">
+        <p class="sim__label"><span>Simulador de taxas</span><i></i></p>
+        <h3 class="sim__h3">Compare quanto realmente entra no seu caixa</h3>
+        <p class="sim__text">Selecione seu faturamento mensal e a plataforma que você usa hoje para comparar, no cartão de crédito e no Pix, quanto você recebe em cada uma.</p>
+
+        <p class="sim__field">Faturamento mensal</p>
+        <output class="sim__amount" id="simAmount" for="simRange">R$ 1.000.000,00</output>
+        <input class="sim__range" id="simRange" type="range" min="10000" max="1000000" step="10000" value="1000000" aria-label="Faturamento mensal">
+        <div class="sim__scale"><span>R$ 10.000</span><span>R$ 1.000.000</span></div>
+
+        <p class="sim__field">Plataforma atual</p>
+        <div class="sim__plats" id="simPlats" role="group" aria-label="Plataforma atual"><button type="button" class="sim__plat" data-plat="monetizze" aria-pressed="false"><i><img src="assets/gateways/monetizze.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>Monetizze</span></button><button type="button" class="sim__plat" data-plat="kiwify" aria-pressed="false"><i><img src="assets/gateways/kiwify.png" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>Kiwify</span></button><button type="button" class="sim__plat" data-plat="braip" aria-pressed="false"><i><img src="assets/gateways/braip.png" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>Braip</span></button><button type="button" class="sim__plat is-on" data-plat="perfectpay" aria-pressed="true"><i><img src="assets/gateways/perfectpay.png" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>PerfectPay</span></button><button type="button" class="sim__plat" data-plat="hotmart" aria-pressed="false"><i><img src="assets/gateways/hotmart.png" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>Hotmart</span></button><button type="button" class="sim__plat" data-plat="ticto" aria-pressed="false"><i><img src="assets/gateways/ticto.png" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>Ticto</span></button><button type="button" class="sim__plat" data-plat="kirvano" aria-pressed="false"><i><img src="assets/gateways/kirvano.png" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>Kirvano</span></button></div>
+      </div>
+
+      <div class="sim__results reveal" data-delay="220">
+        <div class="sim__card sim__card--other"><header><small>Crédito</small><b id="simOtherName1">PerfectPay</b></header><strong id="simOtherCred">R$ 0,00</strong><i class="sim__bar"><u id="simBarOC"></u></i><small class="sim__rate" id="simOtherCredRate"></small><small class="sim__res" id="simOtherCredRes"></small></div>
+        <div class="sim__card sim__card--other"><header><small>Pix</small><b id="simOtherName2">PerfectPay</b></header><strong id="simOtherPix">R$ 0,00</strong><i class="sim__bar"><u id="simBarOP"></u></i><small class="sim__rate" id="simOtherPixRate"></small><small class="sim__res" id="simOtherPixRes"></small></div>
+        <div class="sim__card sim__card--us"><header><small>Crédito</small><b>Scalefy</b></header><strong id="simUsCred">R$ 0,00</strong><i class="sim__bar"><u id="simBarUC"></u></i><small class="sim__rate" id="simUsCredRate"></small><small class="sim__res" id="simUsCredRes"></small></div>
+        <div class="sim__card sim__card--us"><header><small>Pix</small><b>Scalefy</b></header><strong id="simUsPix">R$ 0,00</strong><i class="sim__bar"><u id="simBarUP"></u></i><small class="sim__rate" id="simUsPixRate"></small><small class="sim__res" id="simUsPixRes"></small></div>
+
+        <div class="sim__save">
+          <p class="sim__field">Economia estimada por mês</p>
+          <div class="sim__save-grid">
+            <div><small>No crédito</small><strong id="simSaveCred">R$ 0,00</strong></div>
+            <div><small>No Pix</small><strong id="simSavePix">R$ 0,00</strong></div>
+          </div>
+          <ul class="sim__terms" id="simTerms"></ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="sim__disclaimer reveal">Valores estimados com base nas taxas públicas informadas por cada plataforma e em um ticket médio de referência. Consulte as condições vigentes na sua conta.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brandcol">
+      <a class="brand brand--footer" href="#" aria-label="Scalefy.io"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="currentColor"/><ellipse cx="32" cy="32" rx="27" ry="27" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".9"/><circle cx="50.5" cy="51.5" r="4.6" fill="currentColor"/></svg><span class="brand__name">Scalefy<span class="brand__tld">.io</span></span></a>
+      <ul class="footer__social" aria-label="Redes sociais">
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a></li>
+        <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3h3a4.5 4.5 0 0 0 4.5 4.5v3a7.5 7.5 0 0 1-4.5-1.5v6.3A5.8 5.8 0 1 1 10.7 9.6v3.1a2.8 2.8 0 1 0 2.8 2.8V3Z"/></svg></a></li>
+        <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.5-1.5h1.4V5.1c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8Z"/></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a></li>
+      </ul>
+      <a class="footer__badge" href="#" aria-label="Verificada por Reclame Aqui">
+        <svg class="footer__badge-shield" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2 4 9v17c0 13 8.5 22 20 28 11.5-6 20-15 20-28V9L24 2Z" fill="#1d4ed8"/><path d="M24 6 8 11.5V26c0 10.6 6.9 18.2 16 23.3 9.1-5.1 16-12.7 16-23.3V11.5L24 6Z" fill="#2563eb"/><path d="m15.5 28.5 6 6 11.5-12.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="footer__badge-txt"><small>Verificada por</small><b><em>Reclame</em>AQUI</b></span>
+      </a>
+    </div>
+
+    <nav class="footer__col" aria-label="Legal">
+      <h4>Legal</h4>
+      <a href="legal/politica-de-direitos-autorais.html">Política de Direitos Autorais da Scalefy</a>
+      <a href="legal/politica-de-pagamentos.html">Política de Pagamentos da Scalefy</a>
+      <a href="legal/politica-de-conteudo.html">Política de Conteúdo da Scalefy</a>
+      <a href="legal/politica-de-reembolso.html">Política de Reembolso da Scalefy</a>
+      <a href="legal/termos-de-uso-dos-servicos.html">Termos de contrato de uso de serviços Scalefy</a>
+      <a href="legal/termos-de-compra-e-venda.html">Termos para compra e venda</a>
+      <a href="legal/politica-de-privacidade.html">Política de privacidade da Scalefy</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Usando a Scalefy">
+      <h4>Usando a Scalefy</h4>
+      <a href="legal/codigo-de-conduta.html">Código de Conduta da Scalefy</a>
+      <a href="legal/contrato-de-afiliados-e-produtores.html">Contrato de Afiliados e Produtores da Scalefy</a>
+      <a href="legal/politica-antifraude.html">Política Antifraude da Scalefy</a>
+      <a href="legal/termos-de-uso-para-compradores.html">Termos de Uso para Compradores da Scalefy</a>
+      <a href="legal/contato.html#problemas">Problemas com a sua compra?</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="A empresa">
+      <h4>A empresa</h4>
+      <a href="legal/sobre.html">Scalefy</a>
+      <a href="legal/denuncia.html">Denúncias</a>
+      <a href="legal/contato.html">Contato</a>
+    </nav>
+  </div>
+
+  <div class="footer__bottom">
+    <p>Feita por quem escala, pra quem escala</p>
+    <p>© <span id="year"></span> SCALE FY LTDA · CNPJ 42.909.655/0001-27</p>
+  </div>
+</footer>
+
+<script src="js/orbits.js?v=3" defer></script>
+<script src="js/cosmos.js?v=4" defer></script>
+<script src="js/intro.js?v=3"></script>
+<script src="js/main.js?v=6" defer></script>
+<script src="js/simulator.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# OS
+.DS_Store
+
+# Local scratch (not part of the landing page)
+tmp/
+output/
+DORAMI.md
+doramas.html
+enem-turbo.html
