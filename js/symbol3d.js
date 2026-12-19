@@ -1,5 +1,5 @@
 /* =====================================================================
-   Símbolo Scalefy em 3D — vidro lilás, rotação livre (three.js, módulo ES)
+   Símbolo Scalefy em 3D — vidro azul, rotação livre (three.js, módulo ES)
    Geometria construída a partir do símbolo (núcleo + órbita + satélite).
    ===================================================================== */
 import * as THREE from "three";
@@ -25,41 +25,41 @@ try {
   // ambiente de estúdio: fundo escuro + faixas finas de luz (softboxes) refletidas no vidro
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x0c0a12);
+  envScene.background = new THREE.Color(0x0a0e14);
   const panel = (w, h, color, intensity, pos) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0, 0); envScene.add(m);
   };
   panel(14, 0.5, 0xffffff, 9, [0, 6, 5]);
   panel(0.18, 12, 0xffffff, 5, [-7, 0, 5]);
-  panel(0.18, 12, 0xf1eaff, 4, [7.5, 0, 3]);
+  panel(0.18, 12, 0xe6f1ff, 4, [7.5, 0, 3]);
   panel(10, 0.3, 0xffffff, 5, [0, -6, 4]);
   const streak = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(2.2), side: THREE.DoubleSide }));
   streak.position.set(3, 2, 9); streak.lookAt(0, 0, 0); streak.rotateZ(-0.6); envScene.add(streak);
-  panel(16, 16, 0xd9d2e8, 2.4, [0, 0, -9]);
-  panel(14, 14, 0xd9d2e8, 1.6, [-9, 3, -2]);
-  panel(14, 14, 0xd9d2e8, 1.6, [9, -2, -2]);
-  panel(16, 8, 0xd9d2e8, 1.2, [0, -9, 0]);
-  panel(16, 8, 0xd9d2e8, 1.2, [0, 9, -2]);
-  panel(18, 18, 0x9a7cf0, 0.5, [0, 0, 11]);
+  panel(16, 16, 0xd0dbe8, 2.4, [0, 0, -9]);
+  panel(14, 14, 0xd0dbe8, 1.6, [-9, 3, -2]);
+  panel(14, 14, 0xd0dbe8, 1.6, [9, -2, -2]);
+  panel(16, 8, 0xd0dbe8, 1.2, [0, -9, 0]);
+  panel(16, 8, 0xd0dbe8, 1.2, [0, 9, -2]);
+  panel(18, 18, 0x6ea6f0, 0.5, [0, 2, 11]);
   const envSize = isMobile ? 512 : 1024;
   const envRT = new THREE.WebGLCubeRenderTarget(envSize, { type: THREE.HalfFloatType, generateMipmaps: false });
   new THREE.CubeCamera(0.1, 100, envRT).update(renderer, envScene);
   scene.environment = pmrem.fromCubemap(envRT.texture).texture;
   envRT.dispose(); pmrem.dispose();
 
-  scene.add(new THREE.AmbientLight(0x7c3aed, 0.35));
+  scene.add(new THREE.AmbientLight(0x3a7fed, 0.35));
   const key = new THREE.PointLight(0xffffff, 140, 0, 1.6); key.position.set(18, 24, 30); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xd9ccff, 1.4); fill.position.set(-1, 1, 2); scene.add(fill);
-  const rim = new THREE.PointLight(0x6000f4, 160, 0, 1.6); rim.position.set(-26, -12, 18); scene.add(rim);
-  const back = new THREE.PointLight(0x8b5cf6, 120, 0, 1.6); back.position.set(0, 10, -30); scene.add(back);
+  const fill = new THREE.DirectionalLight(0xc9dcff, 1.4); fill.position.set(-1, 1, 2); scene.add(fill);
+  const rim = new THREE.PointLight(0x0a5cf4, 160, 0, 1.6); rim.position.set(-26, -12, 18); scene.add(rim);
+  const back = new THREE.PointLight(0x4d8ff6, 120, 0, 1.6); back.position.set(0, 10, -30); scene.add(back);
 
   const material = new THREE.MeshPhysicalMaterial({
     color: 0xffffff, metalness: 0, roughness: 0,
     transmission: 1, thickness: 5.5, ior: 1.5,
-    attenuationColor: new THREE.Color(0x7c3aed), attenuationDistance: 4.7,
+    attenuationColor: new THREE.Color(0x3a7fed), attenuationDistance: 4.7,
     clearcoat: 1, clearcoatRoughness: 0,
-    specularIntensity: 0.9, specularColor: new THREE.Color(0xd9c6ff),
+    specularIntensity: 0.9, specularColor: new THREE.Color(0xbfd8ff),
     iridescence: 0.12, iridescenceIOR: 1.3,
     envMapIntensity: 2.4, side: THREE.DoubleSide,
   });

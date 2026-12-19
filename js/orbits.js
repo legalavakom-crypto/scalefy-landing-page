@@ -25,8 +25,8 @@
         density: 1,         // points multiplier
         seed: 3,
         speed: 1,           // drift speed multiplier (very slow)
-        color: [196, 181, 253],
-        accent: [217, 70, 239],
+        color: [181, 202, 253],
+        accent: [70, 183, 239],
         band: [0.55, 1.05], // vertical band (fraction of height) where arcs live
         bow: 0.32,          // curvature
       }, opts || {});

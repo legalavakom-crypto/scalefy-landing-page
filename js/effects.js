@@ -124,14 +124,14 @@
     const ctx = cv.getContext("2d");
     let w = 0, h = 0, t = 0, odd = false, dirty = true;
     const dpr = 0.4, N = isMobile ? 4 : 6, blobs = [];
-    for (let i = 0; i < N; i++) blobs.push({ x: Math.random(), y: Math.random(), r: 0.25 + Math.random() * 0.3, vx: (Math.random() - 0.5) * 0.00035, vy: (Math.random() - 0.5) * 0.00035, hue: 262 + Math.random() * 16, a: 0.32 + Math.random() * 0.2, ph: Math.random() * Math.PI * 2 });
+    for (let i = 0; i < N; i++) blobs.push({ x: Math.random(), y: Math.random(), r: 0.25 + Math.random() * 0.3, vx: (Math.random() - 0.5) * 0.00035, vy: (Math.random() - 0.5) * 0.00035, hue: 212 + Math.random() * 14, a: 0.32 + Math.random() * 0.2, ph: Math.random() * Math.PI * 2 });
     const resize = () => { w = cv.width = Math.floor(innerWidth * dpr); h = cv.height = Math.floor(innerHeight * dpr); dirty = true; };
     resize(); addEventListener("resize", resize);
     function frame() {
       requestAnimationFrame(frame);
       odd = !odd; if ((bgPaused || odd || document.hidden) && !dirty) return;
       dirty = false; t += 0.032;
-      ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "#0c0818"; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "#080d18"; ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
       for (const b of blobs) {
         b.x += b.vx + Math.sin(t * 0.35 + b.ph) * 0.0006; b.y += b.vy + Math.cos(t * 0.28 + b.ph) * 0.0006;
@@ -139,7 +139,7 @@
         const R = b.r * Math.max(w, h) * (1 + Math.sin(t * 0.5 + b.ph) * 0.12);
         const g = ctx.createRadialGradient(b.x * w, b.y * h, 0, b.x * w, b.y * h, R);
         // roxo profundo e discreto (sem brilho neon)
-        g.addColorStop(0, `hsla(${b.hue},62%,30%,${b.a * 0.5})`); g.addColorStop(0.4, `hsla(${b.hue + 6},58%,20%,${b.a * 0.3})`); g.addColorStop(1, "hsla(265,60%,10%,0)");
+        g.addColorStop(0, `hsla(${b.hue},62%,30%,${b.a * 0.5})`); g.addColorStop(0.4, `hsla(${b.hue + 6},58%,20%,${b.a * 0.3})`); g.addColorStop(1, "hsla(216,60%,10%,0)");
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       }
     }
@@ -586,7 +586,7 @@
     const seen = new Set(), items = [];
     $$(".marquee .lg").forEach((lg) => { const n = lg.textContent.trim(); if (seen.has(n) || !EV[n]) return; seen.add(n); items.push({ n, svg: lg.querySelector("img, svg").outerHTML }); });
     const NS = "http://www.w3.org/2000/svg";
-    svg.innerHTML = '<defs><linearGradient id="hubGrad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a78bfa" stop-opacity=".6"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".05"/></linearGradient></defs>';
+    svg.innerHTML = '<defs><linearGradient id="hubGrad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8baefa" stop-opacity=".6"/><stop offset="1" stop-color="#8baefa" stop-opacity=".05"/></linearGradient></defs>';
     const N = items.map((it, i) => {
       const el = document.createElement("div"); el.className = "hub__node";
       el.innerHTML = `<div class="hub__tile">${it.svg}</div><span>${it.n}</span>`;
@@ -767,7 +767,7 @@
         const p = pts[i], age = (now - p.t) / 1400;
         if (age > 1) { pts.splice(i, 1); continue; }
         const R = 90 * (1 - age * 0.35), a = (1 - age) * 0.55;
-        ctx.fillStyle = `rgba(139,92,246,${(a * 0.75).toFixed(3)})`;
+        ctx.fillStyle = `rgba(92, 146, 246,${(a * 0.75).toFixed(3)})`;
         const x0 = Math.floor((p.x - R) / CELL), x1 = Math.ceil((p.x + R) / CELL), y0 = Math.floor((p.y - R) / CELL), y1 = Math.ceil((p.y + R) / CELL);
         for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
           const qx = gx * CELL + CELL / 2, qy = gy * CELL + CELL / 2;
